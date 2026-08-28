@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eduardo Brandão · Portfólio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:       #0F172A;
+      --surface:  #1E293B;
+      --border:   #334155;
+      --text:     #F8FAFC;
+      --muted:    #94A3B8;
+      --primary:  #0EA5E9;
+      --gcp:      #4285F4;
+      --dc:       #03EF62;
+      --display:  'Space Grotesk', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: center; align-items: center;
+      padding: 16px 48px;
+      background: rgba(15,23,42,.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-family: var(--display); font-weight: 800; font-size: 17px; color: var(--text); text-decoration: none; }
+    .nav-logo span { color: var(--primary); }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* HERO */
+    header {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 96px 48px 80px;
+      text-align: center;
+    }
+    .hero-sub {
+      font-size: 14px; font-weight: 600;
+      color: var(--primary); letter-spacing: .05em;
+      margin-bottom: 16px;
+    }
+    header h1 {
+      font-family: var(--display);
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 800; line-height: 1.08;
+      letter-spacing: -.5px; color: var(--text);
+      margin-bottom: 36px;
+    }
+    .hero-bio p {
+      font-size: 16px; color: var(--muted);
+      line-height: 1.8; max-width: 680px;
+      margin: 0 auto 22px;
+      text-align: left;
+    }
+    .hero-bio p strong { color: var(--text); font-weight: 600; }
+    .hero-bio p:last-child { margin-bottom: 36px; }
+
+    .hero-links { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 10px 22px; border-radius: 8px;
+      font-size: 14px; font-weight: 700;
+      text-decoration: none; transition: all .2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #0284C7; }
+    .btn-ghost { border: 1.5px solid var(--border); color: var(--muted); background: transparent; }
+    .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* DIVIDER */
+    .divider { border: none; border-top: 1px solid var(--border); }
+
+    /* SECTIONS */
+    section { padding: 72px 48px; max-width: 1100px; margin: 0 auto; }
+    .section-header { margin-bottom: 28px; }
+    .section-eyebrow { font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 8px; }
+    .section-header h2 { font-family: var(--display); font-size: 24px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+
+    /* FILTER TABS */
+    .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+    .ftab {
+      padding: 6px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 600;
+      border: 1.5px solid var(--border);
+      color: var(--muted); background: transparent;
+      cursor: pointer; transition: all .2s;
+    }
+    .ftab:hover { border-color: var(--primary); color: var(--primary); }
+    .ftab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    /* CAROUSEL */
+    .carousel-container { position: relative; display: flex; align-items: center; }
+    .carousel {
+      display: flex; gap: 20px;
+      overflow-x: auto; scroll-snap-type: x mandatory;
+      scroll-behavior: smooth; padding-bottom: 16px;
+      -ms-overflow-style: none; scrollbar-width: none;
+    }
+    .carousel::-webkit-scrollbar { display: none; }
+
+    /* CARDS */
+    .card {
+      background: var(--surface);
+      min-width: 320px; max-width: 320px;
+      border-radius: 12px; padding: 20px;
+      scroll-snap-align: start; flex-shrink: 0;
+      border: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .card.hidden { display: none; }
+
+    .card img.cert-img {
+      width: 100%; height: 180px; object-fit: contain;
+      background: #fff; border-radius: 8px;
+      margin-bottom: 15px; padding: 10px;
+    }
+    .card img.proj-img {
+      width: 100%; height: 180px; object-fit: cover;
+      border-radius: 8px; margin-bottom: 15px;
+      background: var(--border);
+    }
+    .card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+    .card p { color: var(--muted); font-size: .88rem; margin-bottom: 15px; flex-grow: 1; line-height: 1.6; }
+    .card-footer { margin-top: auto; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .tag {
+      background: rgba(255,255,255,.05); color: #CBD5E1;
+      font-size: .72rem; padding: 3px 10px;
+      border-radius: 20px; font-weight: 600;
+    }
+    .tag.gcp { color: var(--gcp); }
+    .tag.dc { color: var(--dc); }
+
+    .card-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 700; color: var(--primary);
+      text-decoration: none; transition: gap .2s;
+    }
+    .card-link:hover { gap: 10px; }
+    .card-link::after { content: '→'; }
+
+    /* NAV BUTTONS */
+    .nav-btn {
+      background: var(--primary); color: white;
+      border: none; width: 40px; height: 40px;
+      border-radius: 50%; cursor: pointer;
+      position: absolute; z-index: 10;
+      font-size: 1rem; display: flex;
+      align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,.4);
+      transition: background .2s, transform .1s;
+      flex-shrink: 0;
+    }
+    .nav-btn:hover { background: #0284C7; transform: scale(1.05); }
+    .nav-btn.left { left: -20px; }
+    .nav-btn.right { right: -20px; }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 40px 24px;
+      color: var(--muted); font-size: 13px;
+      border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; gap: 16px;
+    }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color .2s; }
+    .footer-links a:hover { color: var(--primary); }
+
+    /* PROJ SLIDER */
+    .proj-slider-wrap {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .proj-slider {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .proj-track {
+      display: flex;
+      transition: transform .4s cubic-bezier(.4,0,.2,1);
+    }
+    .proj-slide {
+      min-width: 100%;
+      display: grid;
+      grid-template-columns: 45% 55%;
+    }
+    .proj-img-wrap {
+      height: 650px;
+      overflow: hidden;
+    }
+    .proj-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top;
+      display: block;
+    }
+    .proj-content {
+      padding: 40px 40px 32px;
+      display: flex; flex-direction: column;
+      justify-content: center;
+    }
+    .proj-content h3 {
+      font-family: var(--display);
+      font-size: 22px; font-weight: 800;
+      margin-bottom: 14px; color: var(--text);
+    }
+    .proj-content p {
+      font-size: 15px; color: var(--muted);
+      line-height: 1.75; margin-bottom: 20px;
+    }
+    .proj-content .tags { margin-bottom: 24px; }
+    .proj-side-btn {
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      z-index: 10;
+      background: var(--primary); color: #fff;
+      border: none; width: 40px; height: 40px;
+      border-radius: 50%; cursor: pointer;
+      font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,.4);
+      transition: background .2s;
+    }
+    .proj-side-btn:hover { background: #0284C7; }
+    .proj-side-btn.left { left: -20px; }
+    .proj-side-btn.right { right: -20px; }
+    .proj-dots {
+      display: flex; justify-content: center; gap: 8px;
+      padding: 14px; border-top: 1px solid var(--border);
+    }
+    .proj-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--border); transition: background .2s;
+      border: none; padding: 0;
+    }
+    .proj-dot.active { background: var(--primary); }
+    @media (max-width: 800px) {
+      nav { padding: 14px 24px; }
+      .nav-links { display: none; }
+      header { padding: 56px 24px 48px; }
+      section { padding: 56px 24px; }
+      .nav-btn { display: none; }
+      .proj-slide { grid-template-columns: 1fr; }
+      .proj-img-wrap { height: 240px; }
+      .proj-content { padding: 24px; }
+      .proj-side-btn { display: none; }
+    }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-links">
+    <a href="#projetos">Projetos</a>
+    <a href="#gcp">GCP</a>
+    <a href="#datacamp">DataCamp</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header>
+  <p class="hero-sub">Sistemas de Informação · USP · São Paulo</p>
+  <h1>Eduardo Borges Brandão</h1>
+
+  <div class="hero-bio">
+    <p>
+      Finalizei o Ensino Médio Integrado ao <strong>Técnico em Desenvolvimento de Sistemas na ETEC Prof. Basilides de Godoy</strong>. Em três anos, passei por desenvolvimento web com HTML, CSS e JavaScript, backend com <strong>C# e ASP.NET Core</strong>, banco de dados relacional com <strong>MySQL</strong>, e mobile com <strong>Flutter</strong> — tudo com Git desde o início. Como líder do TCC, fui o principal responsável pelo aplicativo mobile em Flutter — com arquitetura em classes e JSON como estrutura de dados —, pela documentação completa com diagramas, modelos e dicionários de dados, e pelo banco MySQL em conjunto com um colega. O projeto foi um sistema completo para e-commerce de personalização de carros, com controle de acesso por nível de usuário e Scrum como metodologia.
+    </p>
+    <p>
+      Hoje estou no primeiro ano de SI na <strong>USP</strong>, estagiando na área de <strong>Dados, IA e Automação</strong>. Estes primeiros quatro meses têm sido uma imersão de aprendizado estruturado — Python, SQL, BigQuery e Google Cloud Platform aplicados em ambiente de produção real, com Data Lake e pipelines de dados no dia a dia. Em paralelo, por conta própria, construí dois agentes autônomos: um que monitora vagas em 5 plataformas toda noite e filtra pelo meu perfil com IA, outro que analisa minha carteira e manda um briefing de manhã. Não são projetos de portfólio: são ferramentas que eu uso todo dia.
+    </p>
+  </div>
+
+  <div class="hero-links">
+    <a href="https://github.com/eduardoborgesbrandao" target="_blank" class="btn btn-primary">GitHub</a>
+    <a href="https://linkedin.com/in/eduardobbrandão" target="_blank" class="btn btn-ghost">LinkedIn</a>
+  </div>
+</header>
+
+<hr class="divider">
+
+<!-- PROJETOS -->
+<section id="projetos">
+  <div class="section-header">
+    <p class="section-eyebrow">O que eu construo</p>
+    <h2>💻 Projetos</h2>
+  </div>
+
+  <div class="proj-slider-wrap">
+    <button class="proj-side-btn left" id="proj-prev">&#10094;</button>
+    <button class="proj-side-btn right" id="proj-next">&#10095;</button>
+    <div class="proj-slider">
+    <div class="proj-track" id="proj-track">
+
+      <!-- SLIDE 1 -->
+      <div class="proj-slide">
+        <div class="proj-img-wrap">
+          <img src="img/vaga.jpg" alt="Agente_Vagas">
+        </div>
+        <div class="proj-content">
+          <h3>Agente_Vagas</h3>
+          <p>Agente autônomo que monitora 5 plataformas de vagas diariamente — Gupy, Amazon, Microsoft, Mercado Livre e 13+ empresas via Greenhouse API. Gemini avalia o fit de cada vaga com o perfil (0–100) e entrega só as melhores por e-mail via GitHub Actions toda noite.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Gemini API</span>
+            <span class="tag">GitHub Actions</span>
+            <span class="tag">REST APIs</span>
+            <span class="tag">SQLite</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SLIDE 2 -->
+      <div class="proj-slide">
+        <div class="proj-img-wrap">
+          <img src="img/invest.jpg" alt="Agente_Investe">
+        </div>
+        <div class="proj-content">
+          <h3>Agente_Investe</h3>
+          <p>Agente diário que consolida dados de carteira diversificada — ações BR, FIIs, Tesouro Direto e ETFs internacionais. Agrega cotações de 4 fontes independentes, busca notícias via Google News RSS por ativo, analisa com Gemini e classifica risco por ativo (🟢 🟡 🔴). Briefing completo no e-mail todo dia útil.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Gemini API</span>
+            <span class="tag">yfinance</span>
+            <span class="tag">BeautifulSoup</span>
+            <span class="tag">GitHub Actions</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SLIDE 3 -->
+      <div class="proj-slide">
+        <div class="proj-img-wrap">
+          <img src="img/TCC.png" alt="SpeedZone">
+        </div>
+        <div class="proj-content">
+          <h3>SpeedZone — App Mobile (TCC)</h3>
+          <p>Aplicativo mobile para gestão interna de oficina mecânica. Organiza projetos por status e implementa controle de acesso por nível — gerentes e mecânicos com permissões distintas. Arquitetura por componentes separando Modelos, Widgets e Lógica de Estado.</p>
+          <div class="tags">
+            <span class="tag">Flutter</span>
+            <span class="tag">Dart</span>
+            <span class="tag">ASP.NET Core</span>
+            <span class="tag">MySQL</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+      <div class="proj-dots">
+        <div class="proj-dot active" id="dot-0"></div>
+        <div class="proj-dot" id="dot-1"></div>
+        <div class="proj-dot" id="dot-2"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- GCP -->
+<section id="gcp">
+  <div class="section-header">
+    <p class="section-eyebrow">Google Cloud</p>
+    <h2>☁️ Skill Badges GCP</h2>
+  </div>
+  <div class="carousel-container">
+    <button class="nav-btn left" onclick="scrollCarousel('gcp-carousel', -340)">&#10094;</button>
+    <div class="carousel" id="gcp-carousel">
+
+      <div class="card">
+        <img src="img/gcp (1).png" alt="App Dev Environment" class="cert-img">
+        <h3>Set Up an App Dev Environment on Google Cloud</h3>
+        <p>Configuração e orquestração de infraestrutura de desenvolvimento na nuvem do Google.</p>
+        <div class="tags"><span class="tag gcp">GCP</span><span class="tag">Infrastructure</span></div>
+      </div>
+      <div class="card">
+        <img src="img/gcp (2).png" alt="BigQuery Insights" class="cert-img">
+        <h3>Derive Insights from BigQuery Data</h3>
+        <p>Manipulação de grandes volumes de dados e análise avançada utilizando o BigQuery.</p>
+        <div class="tags"><span class="tag gcp">GCP</span><span class="tag">BigQuery</span></div>
+      </div>
+      <div class="card">
+        <img src="img/gcp (3).png" alt="GCP Fundamentals" class="cert-img">
+        <h3>Google Cloud Fundamentals: Core Infrastructure</h3>
+        <p>Domínio dos serviços fundamentais de computação, armazenamento e rede do Google Cloud.</p>
+        <div class="tags"><span class="tag gcp">GCP</span><span class="tag">Cloud Architecture</span></div>
+      </div>
+      <div class="card">
+        <img src="img/gcp (4).png" alt="Intro AI ML" class="cert-img">
+        <h3>Introduction to AI and Machine Learning on Google Cloud</h3>
+        <p>Fundamentos de treinamento e deploy de modelos de Inteligência Artificial escaláveis.</p>
+        <div class="tags"><span class="tag gcp">GCP</span><span class="tag">AI/ML</span></div>
+      </div>
+      <div class="card">
+        <img src="img/gcp (5).png" alt="Intro Data Analytics" class="cert-img">
+        <h3>Introduction to Data Analytics on Google Cloud</h3>
+        <p>Construção de pipelines de dados e fundamentos de Engenharia de Dados corporativa.</p>
+        <div class="tags"><span class="tag gcp">GCP</span><span class="tag">Data Analytics</span></div>
+      </div>
+      <div class="card">
+        <img src="img/gcp (6).png" alt="Prepare Data ML APIs" class="cert-img">
+        <h3>Prepare Data for ML APIs on Google Cloud</h3>
+        <p>Engenharia de features e tratamento estruturado de dados para consumo de APIs de Machine Learning.</p>
+        <div class="tags"><span class="tag gcp">GCP</span><span class="tag">Data Engineering</span></div>
+      </div>
+      <div class="card">
+        <img src="img/gcp.png" alt="ML Models BigQuery" class="cert-img">
+        <h3>Create ML Models with BigQuery ML</h3>
+        <p>Desenvolvimento e execução de algoritmos de Machine Learning diretamente no banco de dados com SQL.</p>
+        <div class="tags"><span class="tag gcp">GCP</span><span class="tag">BigQuery ML</span></div>
+      </div>
+
+    </div>
+    <button class="nav-btn right" onclick="scrollCarousel('gcp-carousel', 340)">&#10095;</button>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- DATACAMP -->
+<section id="datacamp">
+  <div class="section-header">
+    <p class="section-eyebrow">DataCamp</p>
+    <h2>🐍 Python, SQL & IA</h2>
+  </div>
+
+  <!-- FILTROS -->
+  <div class="filter-tabs">
+    <button class="ftab active" onclick="filterCards('all')">Todos</button>
+    <button class="ftab" onclick="filterCards('python')">Python</button>
+    <button class="ftab" onclick="filterCards('sql')">SQL</button>
+    <button class="ftab" onclick="filterCards('ia')">IA & LLM</button>
+    <button class="ftab" onclick="filterCards('arch')">Arquitetura</button>
+  </div>
+
+  <div class="carousel-container">
+    <button class="nav-btn left" onclick="scrollCarousel('dc-carousel', -340)">&#10094;</button>
+    <div class="carousel" id="dc-carousel">
+
+      <div class="card" data-cat="sql">
+        <img src="img/datacamp (1).jpg" alt="Intermediate SQL" class="cert-img">
+        <h3>Intermediate SQL</h3>
+        <p>Junções avançadas, subqueries e funções analíticas para manipulação profunda de bancos relacionais.</p>
+        <div class="tags"><span class="tag dc">DataCamp</span><span class="tag">SQL</span></div>
+      </div>
+      <div class="card" data-cat="sql">
+        <img src="img/datacamp (2).jpg" alt="Introduction to SQL" class="cert-img">
+        <h3>Introduction to SQL</h3>
+        <p>Fundamentos de banco de dados, consultas e filtragens de dados.</p>
+        <div class="tags"><span class="tag dc">DataCamp</span><span class="tag">SQL</span></div>
+      </div>
+      <div class="card" data-cat="ia">
+        <img src="img/datacamp (3).jpg" alt="LLM Apps LangChain" class="cert-img">
+        <h3>Developing LLM Applications with LangChain</h3>
+        <p>Construção de agentes conversacionais, integração de ferramentas e memória para Large Language Models.</p>
+        <div class="tags"><span class="tag dc">DataCamp</span><span class="tag">LangChain</span><span class="tag">AI</span></div>
+      </div>
+      <div class="card" data-cat="ia">
+        <img src="img/datacamp (4).jpg" alt="Embeddings OpenAI" class="cert-img">
+        <h3>Introduction to Embeddings with OpenAI API</h3>
+        <p>Representação vetorial de textos para construção de sistemas de busca semântica e recomendação.</p>
+        <div class="tags"><span class="tag dc">DataCamp</span><span class="tag">OpenAI</span></div>
+      </div>
+      <div class="card" data-cat="ia">
+        <img src="img/datacamp (5).jpg" alt="Developing AI Systems" class="cert-img">
+        <h3>Developing AI Systems with the OpenAI API</h3>
+        <p>Integração de inteligência generativa em aplicações, chamadas de função e gestão de tokens.</p>
+        <div class="tags"><span class="tag dc">DataCamp</span><span class="tag">OpenAI API</span></div>
+      </div>
+      <div class="card" data-cat="ia">
+        <img src="img/datacamp (6).jpg" alt="Hugging Face" class="cert-img">
+        <h3>Working with Hugging Face</h3>
+        <p>Implementação e fine-tuning de modelos open-source utilizando a biblioteca Transformers.</p>
+        <div class="tags"><span class="tag dc">DataCamp</span><span class="tag">Transformers</span></div>
+      </div>
+      <div class="card" data-cat="ia">
+        <img src="img/datacamp (7).jpg" alt="Prompt Engineering" class="cert-img">
+        <h3>Prompt Engineering with the OpenAI API</h3>
+        <p>Técnicas avançadas de engenharia de prompt para maximizar a precisão e utilidade dos modelos.</p>
+        <div class="tags"><span class="tag dc">DataCamp</span><span class="tag">AI</span></div>
+      </div>
+      <div class="card" data-cat="ia">
+        <img src="img/datacamp (8).jpg" alt="OpenAI API" class="cert-img">
+        <h3>Working with the OpenAI API</h3>
+        <p>Aprofundamento técnico na integração e consumo de endpoints da OpenAI.</p>
+        <div class="tags"><span class="tag dc">DataCamp</span><span class="tag">OpenAI</span></div>
+      </div>
+      <div class="card" data-cat="python">
+        <img src="img/datacamp (9).jpg" alt="Intermediate Python" class="cert-img">
+        <h3>Intermediate Python for Developers</h3>
+        <p>Manipulação de dicionários, funções lambda, tratamento de erros e estruturas iteráveis complexas.</p>
+        <div class="tags"><span class="tag dc">DataCamp</span><span class="tag">Python</span></div>
+      </div>
+      <div class="card" data-cat="arch">
+        <img src="img/datacamp (10).jpg" alt="Software Eng Python" class="cert-img">
+        <h3>Software Engineering Principles in Python</h3>
+        <p>Boas práticas de código, modularização, testes e manutenção de software escalável.</p>
+        <div class="tags"><span class="tag dc">DataCamp</span><span class="tag">Architecture</span></div>
+      </div>
+      <div class="card" data-cat="python">
+        <img src="img/datacamp (11).jpg" alt="Intro Python" class="cert-img">
+        <h3>Introduction to Python for Developers</h3>
+        <p>Base sólida de algoritmos e estruturas de dados nativas da linguagem.</p>
+        <div class="tags"><span class="tag dc">DataCamp</span><span class="tag">Python</span></div>
+      </div>
+      <div class="card" data-cat="sql">
+        <img src="img/datacamp (12).jpg" alt="Joining Data SQL" class="cert-img">
+        <h3>Joining Data in SQL</h3>
+        <p>Relacionamentos complexos entre tabelas, teoria de conjuntos e cruzamento de dados analíticos.</p>
+        <div class="tags"><span class="tag dc">DataCamp</span><span class="tag">SQL</span></div>
+      </div>
+
+    </div>
+    <button class="nav-btn right" onclick="scrollCarousel('dc-carousel', 340)">&#10095;</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <a href="https://github.com/eduardoborgesbrandao" target="_blank">GitHub</a>
+    <a href="https://linkedin.com/in/eduardobbrandão" target="_blank">LinkedIn</a>
+  </div>
+  <span>Eduardo Borges Brandão · Sistemas de Informação · USP · São Paulo</span>
+</footer>
+
+<script>
+  // PROJ SLIDER
+  let projIdx = 0;
+  const projTotal = 3;
+  const projTrack = document.getElementById('proj-track');
+  const dots = [document.getElementById('dot-0'), document.getElementById('dot-1'), document.getElementById('dot-2')];
+
+  function updateProj() {
+    projTrack.style.transform = `translateX(-${projIdx * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === projIdx));
+  }
+
+  document.getElementById('proj-prev').addEventListener('click', () => {
+    projIdx = projIdx === 0 ? projTotal - 1 : projIdx - 1;
+    updateProj();
+  });
+  document.getElementById('proj-next').addEventListener('click', () => {
+    projIdx = projIdx === projTotal - 1 ? 0 : projIdx + 1;
+    updateProj();
+  });
+
+  // CAROUSEL
+  function scrollCarousel(id, amount) {
+    const el = document.getElementById(id);
+    if (el) el.scrollBy({ left: amount, behavior: 'smooth' });
+  }
+
+  // FILTER
+  function filterCards(cat) {
+    document.querySelectorAll('.ftab').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+    const carousel = document.getElementById('dc-carousel');
+    carousel.querySelectorAll('.card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+    });
+    carousel.scrollTo({ left: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
